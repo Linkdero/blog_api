@@ -5,7 +5,7 @@
 ## Base
 
 - N1. Backend 100% Laravel: solo API, sin frontend ni dependencias Node.
-- N2. Stack: Laravel 13, PHP 8.6, SQLite compartido con `admin_api` y Laravel Sanctum.
+- N2. Stack: Laravel 13, PHP 8.6, MySQL compartido con `admin_api` (base `erp_admin`) y Laravel Sanctum.
 - N3. Respetar ACID en toda operación de base de datos: usar `DB::transaction` cuando se escriban varios registros y dejar todo confirmado o revertido; sin estados parciales.
 - N4. Aplicar SOLID en todo el backend.
 
@@ -37,7 +37,7 @@
 ## Base compartida y relación entre APIs
 
 - N18. `admin_api` es dueño de la identidad (`tbl_usuario`, `tbl_rol`, tokens); `blog_api` es dueño del contenido (`tbl_post`, `tbl_categoria`, `tbl_comentario`).
-- N19. Ambos servicios comparten `../shared/database/blog.sqlite` (configurado en `DB_DATABASE`); las migraciones se ejecutan solo desde el servicio dueño de cada tabla.
+- N19. Ambos servicios comparten la base MySQL `erp_admin` (configurada en `.env` con `DB_CONNECTION=mysql` y `DB_DATABASE=erp_admin`); las migraciones se ejecutan solo desde el servicio dueño de cada tabla.
 - N20. La consulta entre APIs se hace por HTTP con tokens de servicio con habilidades específicas. `admin_api` puede escribir en el blog con `blog:gestionar`; `blog_api` solo lee identidad con `usuarios:leer`. Los usuarios del blog solo tienen lectura; los del admin hacen CRUD según su rol.
 - N21. Las tablas internas también cumplen N9–N11 (`tbl_migracion`, `tbl_personal_access_token`); sesión, caché y cola usan drivers `file`, `file` y `sync` para no crear tablas internas fuera de estándar.
 

@@ -5,7 +5,7 @@ API Laravel 13 del blog personal. Sigue los estándares de `ESTANDARES_BACKEND.m
 - Respuestas globales `{status, message, data}`.
 - Tablas y columnas con prefijo `tbl_` / `{entidad}_`.
 - Sanctum para tokens de usuario y tokens de servicio entre APIs.
-- Base de datos SQLite compartida con `admin_api`: `../shared/database/blog.sqlite`.
+- Base de datos MySQL compartida con `admin_api`: `erp_admin` (`DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`).
 
 ## Desarrollo
 
