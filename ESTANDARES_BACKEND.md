@@ -20,7 +20,7 @@
 
 - N9. Todas las tablas llevan prefijo `tbl_` y nombre singular en snake_case: `tbl_post`, `tbl_categoria`, `tbl_comentario`.
 - N10. Cada columna se llama `{tabla_sin_tbl}_{campo}`: `tbl_post.post_titulo`, `post_slug`, `post_contenido`, `post_estado`.
-- N11. Clave primaria: `{tabla_sin_tbl}_id` (`post_id`). Clave foránea: `{tabla_sin_tbl}_{referencia}_id`; por ejemplo `tbl_post.post_usuario_id` referencia a `tbl_usuario.usuario_id`.
+- N11. Clave primaria: `{tabla_sin_tbl}_id` (`post_id`). Clave foránea: se llama igual que la PK de la tabla padre; por ejemplo `tbl_post.usuario_id` referencia a `tbl_usuario.usuario_id`.
 
 ## Entidades y carpetas
 
@@ -41,7 +41,7 @@
 - N20. La consulta entre APIs se hace por HTTP con tokens de servicio con habilidades específicas. `admin_api` puede escribir en el blog con `blog:gestionar`; `blog_api` solo lee identidad con `usuarios:leer`. Los usuarios del blog solo tienen lectura; los del admin hacen CRUD según su rol.
 - N21. Las tablas internas también cumplen N9–N11 (`tbl_migracion`, `tbl_personal_access_token`); sesión, caché y cola usan drivers `file`, `file` y `sync` para no crear tablas internas fuera de estándar.
 
-- N22. En columnas FK guardar solo el ID de la relación; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
+- N22. En columnas FK guardar solo el ID de la relación y nombrar la columna igual que la PK de la tabla padre; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
 - N23. Las acciones administrativas se auditan en `tbl_auditoria` (propiedad de `admin_api`, solo inserción); las escrituras de `blog_api` originadas por `admin_api` se auditan en `admin_api`.
 
 ## Proceso
