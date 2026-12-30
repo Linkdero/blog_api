@@ -11,6 +11,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Shared identity data is owned and seeded by admin_api.
+        $this->call(BlogDemoSeeder::class);
     }
 }
