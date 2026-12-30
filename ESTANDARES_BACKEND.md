@@ -41,7 +41,10 @@
 - N20. La consulta entre APIs se hace por HTTP con tokens de servicio con habilidades específicas. `admin_api` puede escribir en el blog con `blog:gestionar`; `blog_api` solo lee identidad con `usuarios:leer`. Los usuarios del blog solo tienen lectura; los del admin hacen CRUD según su rol.
 - N21. Las tablas internas también cumplen N9–N11 (`tbl_migracion`, `tbl_personal_access_token`); sesión, caché y cola usan drivers `file`, `file` y `sync` para no crear tablas internas fuera de estándar.
 
+- N22. En columnas FK guardar solo el ID de la relación; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
+- N23. Las acciones administrativas se auditan en `tbl_auditoria` (propiedad de `admin_api`, solo inserción); las escrituras de `blog_api` originadas por `admin_api` se auditan en `admin_api`.
+
 ## Proceso
 
-- N22. Mantener este archivo breve: una regla concreta por línea.
-- N23. Registrar aquí las reglas que indique el usuario y respetarlas en todo el proyecto.
+- N24. Mantener este archivo breve: una regla concreta por línea.
+- N25. Registrar aquí las reglas que indique el usuario y respetarlas en todo el proyecto.
