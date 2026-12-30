@@ -3,16 +3,18 @@
 namespace App\Models;
 
 use App\Models\PersonalAccessToken\PersonalAccessToken;
+use App\Models\Rol\Rol;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['usuario_nombre', 'usuario_email', 'usuario_password'])]
+#[Fillable(['rol_id', 'usuario_nombre', 'usuario_email', 'usuario_password'])]
 #[Hidden(['usuario_password', 'usuario_remember_token'])]
 class User extends Authenticatable
 {
@@ -63,6 +65,14 @@ class User extends Authenticatable
     public function setRememberToken($value)
     {
         $this->usuario_remember_token = $value;
+    }
+
+    /**
+     * @return BelongsTo<Rol, $this>
+     */
+    public function rol(): BelongsTo
+    {
+        return $this->belongsTo(Rol::class, 'rol_id', 'rol_id');
     }
 
     /**

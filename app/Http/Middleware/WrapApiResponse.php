@@ -10,9 +10,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class WrapApiResponse
 {
-    /**
-     * Wrap every JSON response that is not already enveloped.
-     */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
@@ -47,10 +44,8 @@ class WrapApiResponse
             return false;
         }
 
-        $isJson = $response instanceof JsonResponse
+        return $response instanceof JsonResponse
             || str_contains((string) $response->headers->get('Content-Type'), 'json');
-
-        return $isJson;
     }
 
     private function getDecodedContent(Response $response): mixed
