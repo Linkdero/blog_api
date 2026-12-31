@@ -1,0 +1,123 @@
+language: es
+tone_instructions: "Responde en español, con retroalimentación directa y técnica. Prioriza seguridad, integridad de datos del blog, validaciones, transacciones y pruebas sobre preferencias de estilo. Señala solo problemas accionables."
+early_access: false
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  auto_title_placeholder: "@coderabbitai title"
+  review_status: true
+  commit_status: true
+  fail_commit_status: false
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: true
+  estimate_code_review_effort: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  auto_apply_labels: false
+  suggested_reviewers: false
+  auto_assign_reviewers: false
+  poem: false
+  abort_on_close: true
+  disable_cache: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "Draft"
+      - "DO NOT MERGE"
+
+  finishing_touches:
+    unit_tests:
+      enabled: true
+    simplify:
+      enabled: false
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Título claro y conciso, idealmente con prefijo convencional (feat, fix, refactor, test, docs, chore)."
+    description:
+      mode: warning
+    issue_assessment:
+      mode: warning
+
+  path_filters:
+    - "!vendor/**"
+    - "!storage/**"
+    - "!node_modules/**"
+    - "!bootstrap/cache/**"
+    - "!public/uploads/**"
+    - "!database/*.sqlite"
+    - "!.env*"
+    - "!composer.lock"
+
+  path_instructions:
+    - path: "app/**/*.php"
+      instructions: |
+        Revisa código Laravel del API del blog.
+        - Mantén Controller -> FormRequest -> Service -> Model y el contrato JSON existente.
+        - Verifica autorización con Sanctum y roles admin, editor y lector. Las escrituras no deben quedar disponibles para lectores.
+        - La biblioteca central de medios es `tbl_blog_media`; la portada se guarda en `tbl_blog_post.media_id`, la galería solo en `tbl_blog_post_media` y las imágenes inline viven en el HTML del contenido. No dupliques medios ni rompas esas relaciones.
+        - Las publicaciones usan soft delete (`post_deleted_at`). El estado `archivado` no es un estado editable: archivar es soft delete y debe poder restaurarse. Mantén la visibilidad pública excluyendo borradores, programados futuros y archivados.
+        - Estados válidos: borrador, programado y publicado. Programado exige fecha; publicado se publica inmediatamente; borrador limpia la fecha de publicación.
+        - El autor se asigna automáticamente desde el usuario autenticado al crear y se conserva al editar. Categorías, etiquetas, series y obras pueden crearse por nombre dentro de una transacción.
+        - Sanitiza HTML y valida archivos/imágenes. Las imágenes se guardan en WebP en `public/uploads/blog`.
+        - Sigue las convenciones de base de datos: tablas `tbl_` en singular snake_case, PK `{tabla}_id`, FK con el nombre de la PK padre, índices y constraints explícitos.
+        - Señala inyecciones SQL, XSS, mass assignment, archivos peligrosos, consultas N+1 y regresiones de datos.
+    - path: "app/Http/Requests/**/*.php"
+      instructions: |
+        Verifica reglas estrictas para estados, fechas, IDs existentes, nombres nuevos, galería y medios. Revisa que las reglas de actualización no rompan la creación y viceversa.
+    - path: "app/Services/**/*.php"
+      instructions: |
+        Revisa transacciones, sincronización de relaciones, sanitización, asignación automática de autor, resolución de nombres nuevos y lógica de soft delete/restauración.
+    - path: "app/Models/**/*.php"
+      instructions: |
+        Verifica relaciones Eloquent (incluyendo galería many-to-many), scopes de visibilidad, casts y soft deletes. Evita N+1.
+    - path: "routes/**/*.php"
+      instructions: |
+        Comprueba middleware de autenticación y rol por endpoint. Las rutas de lectura permiten admin/editor/lector; las de escritura solo admin/editor.
+    - path: "tests/**/*.php"
+      instructions: |
+        Revisa cobertura de estados, soft delete/restauración, visibilidad pública, galería, creación por nombres, permisos y validaciones. Las pruebas usan SQLite en memoria.
+    - path: "database/migrations/**/*.php"
+      instructions: |
+        Revisa nombres de tablas/columnas/índices/FKs, tipos y compatibilidad MySQL. No debe haber cambios destructivos sin rollback.
+
+  tools:
+    phpstan:
+      enabled: false
+    phpcs:
+      enabled: false
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: false
+    semgrep:
+      enabled: true
+    osvScanner:
+      enabled: true
+    dotenvLint:
+      enabled: true
+    github-checks:
+      enabled: true
+    actionlint:
+      enabled: true
+    shellcheck:
+      enabled: false
+    markdownlint:
+      enabled: false
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true
+  art: false
